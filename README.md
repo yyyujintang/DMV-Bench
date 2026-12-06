@@ -10,6 +10,27 @@
 
 <p align="center"><b>Project page:</b> <a href="https://yyyujintang.github.io/DMV-Bench/">https://yyyujintang.github.io/DMV-Bench/</a></p>
 
+<!-- NEWS:START (generated from docs/data/papers.json) -->
+## News
+
+**3 use · 3 cite** · full list with summaries on the [project page](https://yyyujintang.github.io/DMV-Bench/#tracker)
+
+- `Nov 29, 2026` 🟠 **Cites** · **[Periphery-Bench](https://arxiv.org/abs/2611.39243)** cites DMV-Bench
+- `Nov 25, 2026` 🟠 **Cites** · **[MemRU](https://arxiv.org/abs/2611.33687)** cites DMV-Bench
+- `Nov 21, 2026` 🟢 **Uses** · **[EvoViM](https://arxiv.org/abs/2611.28574)** uses DMV-Bench: builds a harder variant, DMV-Hard
+- `Oct 14, 2026` 🟠 **Cites** · **[Multimodal agent memory survey](https://arxiv.org/abs/2610.19366)** cites DMV-Bench
+- `Oct 6, 2026` 🟢 **Uses** · **[PixelTriage](https://arxiv.org/abs/2610.07984)** uses DMV-Bench: keeps most of the pixel gain with 2 of 10 images
+
+<details>
+<summary>More news</summary>
+
+- `Oct 2026` 📣 [DMV-Bench is published in the EMNLP 2026 proceedings](https://aclanthology.org/2026.emnlp-main.1892/).
+- `Sep 26, 2026` 🟢 **Uses** · **[DeliverMem](https://arxiv.org/abs/2609.32590)** uses DMV-Bench: beats DualMem by 7–24 points on both back-ends
+- `Jun 25, 2026` 📣 [Paper on arXiv, accepted to the EMNLP 2026 Main Conference](https://arxiv.org/abs/2606.27499).
+
+</details>
+<!-- NEWS:END -->
+
 Code release accompanying the paper *DMV-Bench: Diagnosing Long-Horizon
 Multimodal Agents' Visual Memory with Incidental Cue Injection*. This
 repository contains:
