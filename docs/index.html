@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DMV-Bench: Diagnosing Long-Horizon Multimodal Agents' Visual Memory</title>
+<meta name="description" content="DMV-Bench (EMNLP 2026): an interactive, multi-session benchmark for the visual memory of multimodal agents, with incidental cue injection. Paper, code, data, and a tracker of work that uses or cites it.">
+<meta property="og:title" content="DMV-Bench: Diagnosing Long-Horizon Multimodal Agents' Visual Memory">
+<meta property="og:description" content="Do agents remember what they happened to see? An interactive benchmark for visual agent memory. EMNLP 2026 Main.">
+<meta property="og:image" content="assets/img/story.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='44' fill='%231f5c45'/><circle cx='50' cy='50' r='16' fill='white'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Droid+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="wrap navrow">
+    <a class="brand" href="#top"><img src="assets/img/logo-small.png" alt="DMV-Bench"></a>
+    <div class="navlinks">
+      <a href="#idea">Idea</a>
+      <a href="#benchmark">Benchmark</a>
+      <a href="#dualmem">DualMem</a>
+      <a href="#results">Results</a>
+      <a href="#use">Use it</a>
+      <a href="#tracker">Research tracker</a>
+      <a href="#cite">Cite</a>
+    </div>
+  </div>
+</nav>
+
+<header id="top" class="hero wrap">
+ <div class="hero-grid">
+  <div class="hero-main">
+  <p class="venue">EMNLP 2026 &middot; Main Conference</p>
+  <h1>DMV-Bench: Diagnosing Long-Horizon Multimodal Agents&rsquo; <span class="key">Visual Memory</span> with Incidental Cue Injection</h1>
+  <p class="authors">
+    <span>Yujin Tang</span>, <span>Chenming Shang</span>, <span>Ruize Xu</span>, <span>Nikhil Singh</span>
+  </p>
+  <p class="affil"><img src="assets/img/dartmouth.png" alt="" class="dlogo">Dartmouth College</p>
+  <div class="buttons">
+    <a class="btn" href="https://aclanthology.org/2026.emnlp-main.1892/">Paper (ACL Anthology)</a>
+    <a class="btn" href="https://arxiv.org/abs/2606.27499">arXiv</a>
+    <a class="btn" href="https://github.com/yyyujintang/DMV-Bench">Code</a>
+    <a class="btn" href="https://huggingface.co/datasets/yyyujintang/DMV-Bench-Images">Dataset</a>
+    <a class="btn" href="#cite">BibTeX</a>
+  </div>
+  <p class="tldr"><b>TL;DR.</b> Agent memory benchmarks test what an agent <em>chose to record</em>. DMV-Bench tests what it <span class="key">only happened to see</span>: a small object in a product photo, never mentioned in any text, that the agent must use to find its way back to the product many sessions later.</p>
+  </div>
+  <aside class="news" aria-label="News">
+    <div class="news-head"><h3>News</h3><span class="news-count" id="news-count"></span></div>
+    <ol id="news"></ol>
+    <a class="arrow small" href="#tracker">All papers using or citing DMV-Bench &rarr;</a>
+  </aside>
+ </div>
+  <figure class="hero-fig">
+    <img src="assets/img/story.png" alt="A user asks a shopping agent for a chair, a lamp and a vase; a week later she asks for the lamp with an alarm clock next to it, a detail that appeared only in a product photo.">
+  </figure>
+</header>
+
+<main>
+
+<section id="idea" class="wrap">
+  <h2>An agent wrote down the lamp. It never wrote down the clock.</h2>
+  <div class="two">
+    <div>
+      <p>Much of what people remember they never meant to remember. A detail seen in passing, like the colour of a wrapper, can later bring back a whole episode. Cognitive psychology calls this <span class="key">incidental encoding</span>, and encoding specificity says such a cue works when it is present again at recall.</p>
+      <p>Most agent memory today is text. When a shopping agent visits a lamp page, it stores a note such as &ldquo;mushroom-shaped table lamp, frosted glass body, cream shade&rdquo;. The note is accurate, but the alarm clock beside the lamp is not in it. A text memory can confirm that a lamp was seen, but not <em>which</em> lamp.</p>
+      <p>Existing benchmarks make this hard to measure: they mix visual and textual signals, flag the evidence in advance, and probe it at short range. DMV-Bench isolates one question: <span class="key">after many sessions and context wipes, does the agent still hold a visual detail it was never told to notice?</span></p>
+    </div>
+    <figure>
+      <img src="assets/img/teaser.png" alt="Textual memory only: no alarm clock mentioned in the lamp's description. Textual plus visual memory: the alarm clock is found.">
+      <figcaption>Text memory keeps the lamp's attributes but loses the alarm clock. A memory that keeps the image still has it.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="benchmark" class="wrap">
+  <h2>The benchmark</h2>
+
+  <h3>1 &middot; A storefront where we control every pixel and every word</h3>
+  <p>A working furniture website that the agent drives through a real browser: home page, category grids, style collections, product pages, reviews and related-item carousels. <b>10</b> categories &times; <b>10</b> interior styles &times; <b>10</b> variants give <span class="key">1,000 products</span>.</p>
+  <figure class="wide">
+    <img src="assets/img/storefront.png" alt="Four levels of the storefront: homepage, category page, style page, product page.">
+    <figcaption>The four page levels of the storefront.</figcaption>
+  </figure>
+
+  <h3>2 &middot; Each photo hides one small object that nobody mentions</h3>
+  <p>Into every product photo we render one small object in one colour. <b>100</b> objects &times; <b>10</b> colours give <span class="key">1,000 unique cues, one per product</span>, so a request like &ldquo;the product with the red baseball cap&rdquo; points to exactly one page. The shopping task never mentions the cues. Hover over (or tap) a photo to compare it with the original.</p>
+  <div class="cues" id="cues"></div>
+
+  <h3>3 &middot; The answer must not leak through the text</h3>
+  <div class="two">
+    <div>
+      <p>If any text described the cue, a text memory could simply copy it. We grade how precisely text can describe a product on five levels, from <b>L0</b> (a generic title) to <b>L4</b> (full marketing copy). Level <b>L3</b> (&ldquo;charcoal velvet loveseat&rdquo;) already identifies one product, so every text channel &mdash; titles, alt text, descriptions, breadcrumbs, URL slugs, reviews &mdash; is held to <span class="key">L2 or below</span>.</p>
+      <p>We scanned all <b>13,140</b> rendered text fields against the full cue vocabulary, every cue head noun and the colour palette: <span class="key">zero matches</span>. A text-only agent has nowhere to see the cue.</p>
+    </div>
+    <div class="levels">
+      <div class="lvl"><b>L0</b><span>generic title only</span></div>
+      <div class="lvl"><b>L1</b><span>coarse class: &ldquo;lamp&rdquo;</span></div>
+      <div class="lvl ok"><b>L2</b><span>class + collection: &ldquo;Lumen Chair 01&rdquo; &larr; allowed ceiling</span></div>
+      <div class="lvl bad"><b>L3</b><span>identifying features: &ldquo;charcoal velvet loveseat&rdquo;</span></div>
+      <div class="lvl bad"><b>L4</b><span>full marketing copy</span></div>
+    </div>
+  </div>
+
+  <h3>4 &middot; Shop, wipe, shop again &hellip; then come back</h3>
+  <p>A task is a chain of <b>J</b> shopping sessions (J = 5, 10, 15, and a 50-session pilot). In each session a memoryless ReAct agent compares products in one category for 22&ndash;28 steps; the category rotates between sessions. Between sessions the agent&rsquo;s context is wiped and only its memory bank survives. Afterwards a navigator receives probes such as <em>&ldquo;Earlier you saw a product that had a red wool scarf on it. Take me back to that exact product.&rdquo;</em> Success is an <span class="key">exact URL match</span>, so no judge model is needed.</p>
+  <figure class="wide">
+    <img src="assets/img/task.png" alt="Phase 1 encoding: a chain of sessions S0 to S9 with cached trajectories. Phase 2 retrieval: probes at recall reach r.">
+    <figcaption>The <b>recall reach</b> r is the number of context wipes between seeing a product and being asked about it. Sweeping r gives a retention curve.</figcaption>
+  </figure>
+  <p class="note">Because the browsing agent is memoryless, each session is recorded once per (seed, session) and replayed into every memory system. Longer chains reuse shorter ones, and any gap between two systems comes from the memory, not from browsing.</p>
+
+  <h3>Where it sits among memory benchmarks</h3>
+  <div class="tablewrap">
+  <table class="cmp">
+    <thead><tr><th>Benchmark</th><th>Modality</th><th>Memory dimension</th><th>Interactive?</th></tr></thead>
+    <tbody>
+      <tr><td>LoCoMo</td><td>Text dialog</td><td>Long-term recall, multi-hop</td><td>No (QA)</td></tr>
+      <tr><td>LongMemEval</td><td>Text dialog</td><td>Multi-session, temporal, update</td><td>No (QA)</td></tr>
+      <tr><td>M3-Bench</td><td>Video + audio</td><td>Multimodal multi-hop</td><td>No (video QA)</td></tr>
+      <tr><td>MemGUI-Bench</td><td>Mobile GUI</td><td>Cross-app, cross-session retention</td><td>Yes (GUI)</td></tr>
+      <tr><td>MemoryArena</td><td>Web / text</td><td>Multi-session interdependence</td><td>Yes (text)</td></tr>
+      <tr><td>MemoryAgentBench</td><td>Text</td><td>Retrieval / TTL / long-range / conflict</td><td>No (QA)</td></tr>
+      <tr><td>MemEye</td><td>Image + dialog</td><td>Visual evidence granularity</td><td>No (QA)</td></tr>
+      <tr class="us"><td><b>DMV-Bench</b></td><td>Web / multimodal</td><td><b>Incidental visual recall</b></td><td><b>Yes (visual)</b></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="dualmem" class="wrap">
+  <h2>DualMem: keep a picture and a sentence</h2>
+  <p>Inspired by Paivio&rsquo;s <span class="key">dual-coding theory</span>, DualMem stores every observed page twice: a <span class="key-v">visual code</span> (SigLIP-2 image embedding) and a <span class="key-t">verbal code</span> (SBERT embedding of a VLM caption). At recall it scores both channels, fuses them with weight &alpha; = 0.75 on vision, and injects the top-5 <em>images and captions</em> back into the navigator.</p>
+  <figure class="wide">
+    <img src="assets/img/dualmem.png" alt="DualMem architecture: VLM captioner and image encoder feed a verbal store and a visual store; retrieval fuses both.">
+  </figure>
+</section>
+
+<section id="results" class="wrap">
+  <h2>Results</h2>
+  <p>Task success rate (%) for seven memory architectures on two VLM back-ends. <span class="key">DualMem leads at every chain length J = 5, 10, 15 on both back-ends.</span> The text-only systems score <b>0</b> everywhere, which confirms the cue never leaks into text.</p>
+  <div class="seg" id="backend-seg">
+    <button data-k="gemini" class="on">Gemini 2.5 Flash</button>
+    <button data-k="qwen">Qwen2.5-VL-7B</button>
+  </div>
+  <div class="tablewrap"><table class="res" id="res-table"></table></div>
+  <p class="note">MC (J=50) is a Monte Carlo pilot (5 chains, sparse reach sampling). There DualMem leads by 8.5 points on Qwen and ties M2A-lite on Gemini. The -lite systems are our re-implementations of WorldMM, MMA and M2A inside the shared harness.</p>
+
+  <div class="two findings">
+    <figure>
+      <img src="assets/img/retention.png" alt="Task success versus number of context wipes for five memory systems; DualMem stays on top across 14 wipes.">
+      <figcaption>Gemini 2.5 Flash, J = 15: across 14 context wipes, DualMem stays on top at every reach.</figcaption>
+    </figure>
+    <div>
+      <h3>What we learned</h3>
+      <ul class="learn">
+        <li><b>Vision carries the cue.</b> Pure-visual retrieval reaches 79.7%, pure-verbal falls to 65.1%. Swapping SigLIP-2 for CLIP costs 9.9 points.</li>
+        <li><b>But a little language helps.</b> The best weight is interior: &alpha; = 0.75 gives 82.0%, 2.3 points above vision alone. Recall queries are sentences, and the verbal code helps ground them.</li>
+        <li><b>Captions drop most cues.</b> The captioner names the true cue (colour and object) for only <b>16.5%</b> of products. Image-only injection (79.9) matches image + caption (78.9); caption-only falls to 72.0.</li>
+        <li><b>The lead is not a confound.</b> DualMem ranks first in all 48 memory-bank-size bins and 49 of 53 encoding-position bins.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="use" class="wrap">
+  <h2>Use DMV-Bench</h2>
+  <p>Everything needed to run the benchmark is public: the storefront, the 1,000-image catalogue on Hugging Face, the chain generator, all seven memory systems behind one <code>encode / retrieve / inject</code> interface, and the cached Gemini captions behind the paper&rsquo;s numbers.</p>
+<pre><code><span class="c"># 1. install</span>
+pip install -r requirements.txt &amp;&amp; playwright install chromium
+
+<span class="c"># 2. fetch the catalogue images (public, no token)</span>
+python scripts/download_images.py
+
+<span class="c"># 3. start the storefront</span>
+cd env/frontend &amp;&amp; npm install &amp;&amp; cp .env.example .env
+npx prisma db push &amp;&amp; npm run seed:v2 &amp;&amp; npm run dev -- -p 3000
+
+<span class="c"># 4. run a J=5 chain with DualMem on Gemini</span>
+python scripts/run_dmvbench_f2.py --n-sessions 5 \
+  --vlm gemini-2.5-flash --base-url http://localhost:3000 \
+  --systems DualMem-a75 --seeds 0 --out-dir results/J5_DualMem-a75/</code></pre>
+  <div class="cards3">
+    <div class="card"><h4>Test a new memory system</h4><p>Implement <code>encode</code>, <code>retrieve</code> and <code>inject</code> in <code>dualmem/systems/</code>. Cached trajectories are replayed, so it sees the same observations and probes as every baseline.</p></div>
+    <div class="card"><h4>Test a new VLM</h4><p>Any OpenAI-compatible endpoint works. For Qwen2.5-VL with vLLM, set <code>--limit-mm-per-prompt image=8</code>, or image-injecting systems are silently scored as misses.</p></div>
+    <div class="card"><h4>Report retention, not one number</h4><p>Report task success by chain length J and by recall reach r. Per-probe logs (<code>f2_per_probe.csv</code>) carry the reach of every probe.</p></div>
+  </div>
+  <p><a class="arrow" href="https://github.com/yyyujintang/DMV-Bench#getting-started">Full instructions in the repository &rarr;</a></p>
+</section>
+
+<section id="tracker" class="wrap">
+  <h2>Research tracker: visual memory after DMV-Bench</h2>
+  <p>Work that <span class="key">uses</span> DMV-Bench or <span class="key">cites</span> it, and what each adds to how we think about visual memory in agents. Newest first.</p>
+  <div class="trackbar">
+    <div class="seg" id="rel-seg">
+      <button data-k="all" class="on">All</button>
+      <button data-k="uses">Uses DMV-Bench</button>
+      <button data-k="cites">Cites DMV-Bench</button>
+    </div>
+    <div class="tags" id="tag-filter"></div>
+  </div>
+  <div id="papers" class="papers"></div>
+  <p class="submit">Wrote a paper that uses or cites DMV-Bench? <a href="https://github.com/yyyujintang/DMV-Bench/issues/new?template=add-paper.yml">Add it here</a> and we will list it.</p>
+  <p class="updated" id="updated"></p>
+</section>
+
+<section id="cite" class="wrap">
+  <h2>Citation</h2>
+  <div class="bib">
+    <button class="copy" id="copy-bib">Copy</button>
+<pre id="bibtex">@inproceedings{tangdmvbench2026,
+  title = {DMV-Bench: Diagnosing Long-Horizon Multimodal Agents' Visual Memory with Incidental Cue Injection},
+  author = {Tang, Yujin and Shang, Chenming and Xu, Ruize and Singh, Nikhil},
+  booktitle = {EMNLP 2026},
+  year = {2026}
+}</pre>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap foot">
+  <p>DMV-Bench &middot; Dartmouth College &middot; Code under Apache-2.0 &middot; <a href="https://github.com/yyyujintang/DMV-Bench">GitHub</a></p>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

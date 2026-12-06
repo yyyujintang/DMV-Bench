@@ -1,0 +1,115 @@
+{
+  "updated": "2026-12-06",
+  "papers": [
+    {
+      "title": "Beyond the Task: What Patterns Do Multimodal Agents Pick Up While Doing Their Job?",
+      "authors": "Md Awsafur Rahman, et al.",
+      "date": "2026-11-29",
+      "venue": "arXiv 2611.39243",
+      "url": "https://arxiv.org/abs/2611.39243",
+      "relation": "cites",
+      "tags": [
+        "Unprompted patterns"
+      ],
+      "what": "Periphery-Bench: a household benchmark in which unannounced patterns develop alongside the agent's tasks, measuring whether agents notice, keep, use or report them. No agent told the owner about a shortcut.",
+      "bench": "Lists DMV-Bench in its comparison table and recalls that captions written for memory named the right cue for one product in six. It contrasts that in DMV-Bench a later request names what to retrieve, and what the agent stores never changes how it acts.",
+      "perspective": "From recalling a cue on request to picking up patterns no one asks about, which should change how the agent acts.",
+      "short": "Periphery-Bench"
+    },
+    {
+      "title": "Read Before You Use: Improving Visual Memory Utilization in Vision-Language Models",
+      "short": "MemRU",
+      "authors": "Junseok Kim, et al.",
+      "date": "2026-11-25",
+      "venue": "arXiv 2611.33687",
+      "url": "https://arxiv.org/abs/2611.33687",
+      "relation": "cites",
+      "tags": [
+        "Memory utilization",
+        "Training"
+      ],
+      "what": "Shows that VLMs fail even when given enough memory evidence, and trains them to read the evidence (SFT) and then use it (GRPO).",
+      "bench": "Cites DMV-Bench for the persistent difficulty of answering from multimodal memory, and groups it with works on the trade-off between visual and textual memory representations.",
+      "perspective": "The bottleneck can be the model's use of visual memory, not how memory is built or retrieved."
+    },
+    {
+      "title": "EvoViM: Recursively Self-Evolving Visual Agents for Exploration with Deferred Queries",
+      "short": "EvoViM",
+      "authors": "Xinyu Cao, et al.",
+      "date": "2026-11-21",
+      "venue": "arXiv 2611.28574",
+      "url": "https://arxiv.org/abs/2611.28574",
+      "relation": "uses",
+      "tags": [
+        "Self-evolving memory",
+        "Benchmark variant"
+      ],
+      "what": "A frozen multimodal model rewrites its own memory-and-skill program, which computes directly on pixels, by tracing its failures.",
+      "bench": "Builds DMV-Hard from DMV-Bench's product-browsing task, adding generated patterns and asking about transformed crops of earlier products. EvoViM reaches 45.4 vs. 37.9 for AutoMem (GPT-6.1 Sol); evolved text memory answers almost no pattern questions.",
+      "perspective": "Visual memory as an evolved program over stored pixels, not a fixed store.",
+      "headline": "builds a harder variant, DMV-Hard"
+    },
+    {
+      "title": "Seeing, Maintaining, and Learning: The Evolution of Multimodal Agent Memory",
+      "short": "Multimodal agent memory survey",
+      "authors": "Minghao Guo, et al.",
+      "date": "2026-10-14",
+      "venue": "arXiv 2610.19366",
+      "url": "https://arxiv.org/abs/2610.19366",
+      "code": "https://github.com/Seeing-Maintaining-Learning/multimodal-agent-memory-evolution",
+      "relation": "cites",
+      "tags": [
+        "Survey"
+      ],
+      "what": "A survey that organizes multimodal agent memory as a lifecycle: seeing, maintaining and learning.",
+      "bench": "Lists DMV-Bench among GUI benchmarks as one that isolates visual memory by injecting pixel-specific incidental cues, so success depends on retaining visual evidence together with its source provenance.",
+      "perspective": "Places visual memory in a full lifecycle and highlights provenance as part of what must be remembered."
+    },
+    {
+      "title": "Decide Before You Look: Learning Which Retrieved Memories Deserve Pixels",
+      "short": "PixelTriage",
+      "authors": "Youxing Li",
+      "date": "2026-10-06",
+      "venue": "arXiv 2610.07984",
+      "url": "https://arxiv.org/abs/2610.07984",
+      "relation": "uses",
+      "tags": [
+        "Pixel budget",
+        "Delivery"
+      ],
+      "what": "A small post-retrieval module that looks at a thumbnail of each retrieved memory and predicts whether showing its pixels, instead of a text stand-in, will help.",
+      "bench": "On 1,000 recall probes replayed as static dialogue (not comparable to the original leaderboard): text stand-ins score 54.5 vs. 64.8 with all images; PixelTriage keeps 63.4 with 2 images at 20% of the visual tokens. Its largest gain over retrieval order (+4.2) is on DMV-Bench, where similar products make the top image a poor guess.",
+      "perspective": "Pixels are a budget: most of their value comes from one or two images, and which ones can be predicted.",
+      "headline": "keeps most of the pixel gain with 2 of 10 images"
+    },
+    {
+      "title": "Retrieved but Not Delivered: Multimodal Memory Delivery for Long-Term Agents",
+      "short": "DeliverMem",
+      "authors": "Yuhang Jiang, et al.",
+      "date": "2026-09-26",
+      "venue": "arXiv 2609.32590",
+      "url": "https://arxiv.org/abs/2609.32590",
+      "relation": "uses",
+      "tags": [
+        "Delivery",
+        "Selection errors"
+      ],
+      "what": "Separates delivery (what part of a retrieved memory reaches the model, and in what form) from retrieval, and proposes DeliverMem: keep the original modality, tag each item, and state when it was seen.",
+      "bench": "Runs DMV-Bench's own harness on both back-ends at J = 5/10/15/50 against DualMem (α = 0.75): Qwen2.5-VL-7B 81.2 → 88.2 at J=5 and 68.3 → 85.0 at J=50; Gemini 2.5 Flash 82.7 → 93.3 and 65.1 → 88.6. On Qwen, retrieval recall is 98–100%, and most failures had the right image in context but picked a neighbour.",
+      "perspective": "Many visual-memory failures are delivery and selection errors, not retrieval errors.",
+      "headline": "beats DualMem by 7–24 points on both back-ends"
+    }
+  ],
+  "news": [
+    {
+      "date": "2026-10",
+      "text": "DMV-Bench is published in the EMNLP 2026 proceedings.",
+      "url": "https://aclanthology.org/2026.emnlp-main.1892/"
+    },
+    {
+      "date": "2026-06-25",
+      "text": "Paper on arXiv, accepted to the EMNLP 2026 Main Conference.",
+      "url": "https://arxiv.org/abs/2606.27499"
+    }
+  ]
+}

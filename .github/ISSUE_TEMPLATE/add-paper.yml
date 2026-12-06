@@ -1,0 +1,39 @@
+name: Add a paper to the DMV-Bench tracker
+description: Your paper uses or cites DMV-Bench and should be listed on the project page.
+title: "[Tracker] <paper title>"
+labels: ["tracker"]
+body:
+  - type: input
+    id: title
+    attributes:
+      label: Paper title
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Link (arXiv, venue page, or PDF)
+    validations:
+      required: true
+  - type: input
+    id: authors
+    attributes:
+      label: Authors
+  - type: dropdown
+    id: relation
+    attributes:
+      label: How does the paper relate to DMV-Bench?
+      options:
+        - Uses it (runs experiments on DMV-Bench or a variant)
+        - Cites it
+    validations:
+      required: true
+  - type: textarea
+    id: bench
+    attributes:
+      label: What does the paper do with or say about DMV-Bench?
+      description: Setting and key numbers if you ran it, or how the paper discusses it.
+  - type: textarea
+    id: perspective
+    attributes:
+      label: One line on the new perspective it brings to visual memory for agents
