@@ -1,5 +1,15 @@
 # [EMNLP2026 Main] DMV-Bench: Diagnosing Long-Horizon Multimodal Agents' Visual Memory with Incidental Cue Injection
 
+<p align="center">
+  <a href="https://yyyujintang.github.io/DMV-Bench/"><img src="https://img.shields.io/badge/Website-DMV--Bench-1f5c45?style=flat&logo=googlechrome&logoColor=white" alt="Website"></a>
+  <a href="https://aclanthology.org/2026.emnlp-main.1892/"><img src="https://img.shields.io/badge/Paper-ACL%20Anthology-ED1C24?style=flat&logo=data%3Aimage%2Fpng%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAB3ElEQVR4nO1Wu04CQRQ9d0BMBC0UlCgdGAq%2FwNYP8D%2BoNHYWVJYmfoS9jR%2FhB1iYmJiYmCgPkUIjJgvMtcBZZu%2FusCvQwUk2szsze%2B6Z2XPvLLDEEosOmifZW7FYyCEX6t9oPr0nEsDAyrTBP0qlbfDqJQgHPjMDBLR50D%2FJN18eot5L%2BwS75cOuwhmDM2ApbawwLNuAFCkcAbQWfIXbKp1OuYT7Agg6r6GOiVTGXsGYX8YT41JkQqjEBLJ%2FDsHDAuwtlqs3V9QzxNypBSQFw%2B0H2z%2Bm9dxUafeQxcnshcjNs3VPRJlAv2kzSQUYcmt1zPoOzFeK4QXGjK%2BHo0aD8lA4B9O%2B06CxAiRGW93Zen2%2BJaA%2FaepnsVLwUnxKM3tAmus%2FhHLrzf0ED7hNKD%2FHLEjsgXkEs43qqqhOAWb77RQjqnb3yvUO0XASkcecBbATYcCsBtU6pUrLD6N1a5N%2FrqnR6IVNKHaBQFUo1ClqZYGWwvk%2FSs0sGDVbGCu6%2FxpkbwD0ok1oi4krza7qKTkdY2MB9nklS610tStTpPi4ObA9MPyTI0usKxuSHE52v%2BPscBeiuNPOFib7XauPgC8gBTxq8AWDnD8PE8XJMfnZbD2aW%2BvU%2B46Ns8QSC4FfwBGYWJGLR2cAAAAASUVORK5CYII%3D" alt="Paper (ACL Anthology)"></a>
+  <a href="https://arxiv.org/abs/2606.27499"><img src="https://img.shields.io/badge/arXiv-2606.27499-b31b1b?style=flat&logo=arxiv&logoColor=white" alt="arXiv"></a>
+  <a href="https://github.com/yyyujintang/DMV-Bench"><img src="https://img.shields.io/badge/Code-GitHub-181717?style=flat&logo=github&logoColor=white" alt="Code"></a>
+  <a href="https://huggingface.co/datasets/yyyujintang/DMV-Bench-Images"><img src="https://img.shields.io/badge/Dataset-Hugging%20Face-FFD21E?style=flat&logo=huggingface&logoColor=black" alt="Dataset"></a>
+</p>
+
+<p align="center"><b>Project page:</b> <a href="https://yyyujintang.github.io/DMV-Bench/">https://yyyujintang.github.io/DMV-Bench/</a></p>
+
 Code release accompanying the paper *DMV-Bench: Diagnosing Long-Horizon
 Multimodal Agents' Visual Memory with Incidental Cue Injection*. This
 repository contains:
@@ -202,3 +212,16 @@ Per-probe logs are written under `results/` at run time and are not included.
 ## License
 
 Apache-2.0 (see `LICENSE`).
+
+## Citation
+
+If you use DMV-Bench or DualMem, please cite:
+
+```bibtex
+@inproceedings{tangdmvbench2026,
+  title = {DMV-Bench: Diagnosing Long-Horizon Multimodal Agents' Visual Memory with Incidental Cue Injection},
+  author = {Tang, Yujin and Shang, Chenming and Xu, Ruize and Singh, Nikhil},
+  booktitle = {EMNLP 2026},
+  year = {2026}
+}
+```
