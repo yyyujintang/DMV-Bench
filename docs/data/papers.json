@@ -1,6 +1,39 @@
 {
-  "updated": "2026-12-06",
+  "updated": "2026-12-14",
   "papers": [
+    {
+      "title": "Screenshot or Text Memory for GUI Agents? Public Benchmarks Almost Never Test When Pixels Matter",
+      "short": "Screenshot or Text Memory",
+      "authors": "Jiaxuan Luo, et al.",
+      "date": "2026-12-10",
+      "venue": "arXiv 2612.16433",
+      "url": "https://arxiv.org/abs/2612.16433",
+      "relation": "uses",
+      "tags": [
+        "Pixel memory audit",
+        "GUI agents"
+      ],
+      "headline": "reruns DMV-Bench and runs DualMem on Android GUI tasks",
+      "what": "Audits 5,152 tasks across 14 GUI-agent benchmarks for pixel memory (remembering how a visual item looked once it is off screen), and builds a paired suite of visual items that cannot be reopened.",
+      "bench": "Reruns DMV-Bench's released code on Qwen2.5-VL-7B (5-session chains, 3 seeds, 128 probes): product images reach 71.1%, beating text-only memory by 61 points, while task-blind Gemini 2.5 Flash captions nearly match the images (68.8%). It also runs DualMem on AndroTMem, where DualMem beats captions; the authors trace that gain to trajectory context, and on their own visual items DualMem's retrieved screenshots overtake captions.",
+      "perspective": "Asks when pixels are truly needed: an item tests pixel memory only if it cannot be reopened and no text recorded at the time suffices."
+    },
+    {
+      "title": "EffiMem: Efficient Multimodal Agent Memory through Joint Fidelity and Cache Optimization",
+      "short": "EffiMem",
+      "authors": "Hongjun Liu, et al.",
+      "date": "2026-12-05",
+      "venue": "arXiv 2612.08451",
+      "url": "https://arxiv.org/abs/2612.08451",
+      "relation": "cites",
+      "tags": [
+        "Efficiency",
+        "Memory fidelity"
+      ],
+      "what": "A memory framework for multimodal agents that keeps each past observation at the fidelity it needs and plans cache-aware updates, cutting execution time by 61–87% on AndroTMem-Bench and MMLongBench-Doc while matching full-history performance.",
+      "bench": "Cites DMV-Bench as highlighting the importance of visual details that cannot be recovered from text alone.",
+      "perspective": "Visual memory has a cost: decide how much fidelity each past observation keeps, and pay for it in context and KV cache."
+    },
     {
       "title": "Beyond the Task: What Patterns Do Multimodal Agents Pick Up While Doing Their Job?",
       "authors": "Md Awsafur Rahman, et al.",
