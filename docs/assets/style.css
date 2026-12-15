@@ -174,3 +174,5 @@ pre .c { color: #8fd3b0; }
 .affil { display: flex; align-items: center; gap: 8px; }
 .dlogo { height: 26px; width: auto; }
 button, .btn, .tag, .seg button { font-family: inherit; }
+.authors a { color: var(--ink); text-decoration: none; border-bottom: 1px solid #c9ced5; }
+.authors a:hover { color: var(--accent); border-bottom-color: var(--accent); }
